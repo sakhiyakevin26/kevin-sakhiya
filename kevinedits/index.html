@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Birthday Greeting 🎉</title>
+    <style>
+        /* Define colors and variables */
+        :root {
+            --light-pink: #fce4ec; 
+            --dark-pink: #d81b60; 
+            --button-color: #ff69b4; 
+            --button-hover: #ff1493; 
+            --shadow: rgba(0, 0, 0, 0.4);
+            --video-glow: #ffafc0; 
+        }
+
+        body {
+            background-color: var(--light-pink);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            perspective: 1000px;
+        }
+
+        /* --- Video Container & Animation --- */
+        .video-container {
+            max-width: 900px;
+            box-shadow: 0 0 0 5px var(--video-glow), 0 15px 30px var(--shadow);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px; 
+            position: relative;
+            animation: pulseGlow 5s infinite alternate;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px 5px var(--video-glow), 0 15px 30px var(--shadow); }
+            100% { box-shadow: 0 0 30px 10px var(--video-glow), 0 15px 30px var(--shadow); }
+        }
+
+        /* --- Wish Button & Animation --- */
+        #wishButton {
+            padding: 18px 35px;
+            font-size: 1.4em;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(45deg, var(--button-color), var(--button-hover));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: bounceButton 1.5s infinite;
+        }
+
+        #wishButton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px var(--shadow);
+            animation: none;
+        }
+
+        @keyframes bounceButton {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* --- Gift Popup (Modal) Styling --- */
+        .gift-popup {
+            position: fixed; /* IMPORTANT: Keeps it locked to the viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); 
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* IMPORTANT: Ensures it's on top */
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gift-popup.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* --- Gift Content & Slide Animation --- */
+        .gift-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 15px 40px var(--shadow);
+            transform: translateY(-100vh);
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .gift-popup.visible .gift-content {
+            transform: translateY(0);
+        }
+
+        .special-wish {
+            font-size: 1.6em;
+            color: var(--dark-pink);
+            margin: 20px 0;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .gift-emoji {
+            font-size: 5em;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1;
+        }
+
+        .close-btn {
+            padding: 12px 25px;
+            background-color: var(--button-hover);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: background-color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background-color: var(--dark-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <video 
+            id="birthdayVideo"
+            controls 
+            autoplay 
+            loop 
+            muted
+        >
+            <source src="prushti_birthday.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+  <button id="wishButton" onclick="openGift()">Click for Your Special Gift! 🎁</button>
+
+
+    <div id="giftPopup" class="gift-popup">
+        <div class="gift-content">
+            <span class="gift-emoji">✨🎂💖</span>
+            <p class="special-wish">
+                Happy Birthday, Prushti! We're celebrating you today! May your year ahead be a spectacular journey filled with success, laughter, and dazzling moments. You deserve the best!
+            </p>
+            <span class="gift-emoji">🎉👑🌟</span>
+            <button class="close-btn" onclick="hideWish()">Thank you! Close Gift</button>
+        </div>
+    </div>
+
+    <script>
+    function openGift() {
+        window.location.href = "card.html";
+    }
+</script>
+
+
+</body>
+</html>
